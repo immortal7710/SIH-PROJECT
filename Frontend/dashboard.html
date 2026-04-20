@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Career Connect Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      display: flex;
+      background: #f9f9ff;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 240px;
+      height: 100vh;
+      background: #fff;
+      border-right: 1px solid #ddd;
+      padding: 20px 0;
+      position: fixed;
+    }
+
+    .sidebar h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #0044cc;
+    }
+
+    .sidebar ul {
+      list-style: none;
+    }
+
+    .sidebar ul li {
+      padding: 12px 20px;
+      cursor: pointer;
+      color: #333;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sidebar ul li:hover,
+    .sidebar ul li.active {
+      background: #0044cc;
+      color: #fff;
+    }
+
+    /* Main Content */
+    .main {
+      margin-left: 240px;
+      padding: 20px;
+      width: calc(100% - 240px);
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .topbar h1 {
+      font-size: 22px;
+    }
+
+    .topbar button {
+      margin-left: 8px;
+    }
+
+    .logout-btn {
+      background: #0044cc;
+      color: #fff;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .logout-btn:hover {
+      background: #003399;
+    }
+
+    .btn {
+      padding: 6px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-outline {
+      background: #fff;
+      border: 1px solid #ddd;
+    }
+
+    .btn-primary {
+      background: #0044cc;
+      color: #fff;
+    }
+
+    /* Profile */
+    .profile {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .avatar {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: #0044cc;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    /* Dashboard grid cards */
+    .grid {
+      display: grid;
+      gap: 20px;
+    }
+
+    .md-grid-4 {
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+
+    .lg-grid-3 {
+      grid-template-columns: 2fr 1fr;
+    }
+
+    .bg-gradient-card {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 16px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: #eee;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: #0044cc;
+    }
+
+    .badge {
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+
+    .bg-accent {
+      background: #0044cc;
+      color: #fff;
+    }
+
+    .bg-secondary {
+      background: #00a8ff;
+      color: #fff;
+    }
+
+    .bg-destructive {
+      background: #ff3b30;
+      color: #fff;
+    }
+
+    .text-muted {
+      color: #666;
+    }
+
+    .text-primary {
+      color: #0044cc;
+    }
+
+    .text-accent {
+      color: #0044cc;
+    }
+
+    .space-y-8>*+* {
+      margin-top: 20px;
+    }
+
+    .space-y-2>*+* {
+      margin-top: 8px;
+    }
+
+    .bg-muted {
+      background: #f4f4f4;
+      padding: 8px;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2>Career Connect</h2>
+    <ul>
+      <li onclick="goHome()">🏠 Home</li>
+      <li onclick="showMessage('My Profile')">👤 My Profile</li>
+      <li onclick="showMessage('Saved Jobs')">📚 Saved Jobs</li>
+      <li onclick="showMessage('Applications')">📝 Applications</li>
+      <li onclick="showMessage('Wishlist')">⭐ Wishlist</li>
+      <li onclick="showMessage('Reviews')">💬 Reviews</li>
+      <li onclick="showMessage('My Quiz Attempts')">📖 My Quiz Attempts</li>
+      <li onclick="showMessage('Order History')">🛒 Order History</li>
+      <li onclick="showMessage('Q&A')">❓ Q&A</li>
+      <li onclick="showMessage('Calendar')">📅 Calendar</li>
+      <li onclick="showMessage('Settings')">⚙ Settings</li>
+      <li onclick="logout()">🚪 Logout</li>
+    </ul>
+  </div>
+
+  <!-- Main -->
+  <div class="main">
+    <div class="topbar">
+      <h1>Dashboard</h1>
+      <div>
+        <button class="btn btn-outline" onclick="goHome()">🏠 Home</button>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+      </div>
+    </div>
+
+    <!-- Profile -->
+    <div class="profile">
+      <div class="avatar" id="avatar">AA</div>
+      <div>
+        <h2 id="welcome">Hello, Alex 👋</h2>
+        <p>Welcome to your Career Connect Dashboard</p>
+      </div>
+    </div>
+
+    <!-- Quick Stats -->
+    <div class="grid md-grid-4 mb-8">
+      <div class="bg-gradient-card">
+        <p class="text-muted">Applications</p>
+        <p class="text-2xl font-bold">0</p>
+      </div>
+      <div class="bg-gradient-card">
+        <p class="text-muted">Interviews</p>
+        <p class="text-2xl font-bold">0</p>
+      </div>
+      <div class="bg-gradient-card">
+        <p class="text-muted">Mentoring Sessions</p>
+        <p class="text-2xl font-bold">0</p>
+      </div>
+      <div class="bg-gradient-card">
+        <p class="text-muted">Profile Score</p>
+        <p class="text-2xl font-bold">0%</p>
+      </div>
+    </div>
+
+    <!-- Content Grid -->
+    <div class="grid lg-grid-3 gap-8">
+      <!-- Left -->
+      <div class="space-y-8">
+        <!-- Profile Completion -->
+        <div class="bg-gradient-card">
+          <h3>Complete Your Profile</h3>
+          <div class="flex justify-between">
+            <span class="text-muted">Profile Completeness</span>
+            <span class="text-primary">0%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width:75%"></div>
+          </div>
+          <div style="margin-top:10px;">
+            <button class="btn btn-outline" onclick="showMessage('Upload Resume')">Upload Resume</button>
+            <button class="btn btn-outline" onclick="showMessage('Add Skills')">Add Skills</button>
+          </div>
+        </div>
+
+        <!-- AI Recommendations -->
+        <div class="bg-gradient-card">
+          <h3>AI-Powered Job Recommendations</h3>
+          <div class="space-y-2">
+            <div class="bg-muted p-2 rounded-lg">
+              <p class="font-semibold">React Developer Intern</p>
+              <p class="text-muted">InnovateTech</p>
+              <button class="btn btn-outline" onclick="showMessage('React Developer Intern')">View</button>
+            </div>
+            <div class="bg-muted p-2 rounded-lg">
+              <p class="font-semibold">Full Stack Intern</p>
+              <p class="text-muted">WebSolutions</p>
+              <button class="btn btn-outline" onclick="showMessage('Full Stack Intern')">View</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Applications -->
+        <div class="bg-gradient-card">
+          <h3>Recent Applications</h3>
+          <div class="bg-muted p-2 rounded-lg">
+            <p class="font-semibold">Frontend Intern</p>
+            <span class="badge bg-accent">Interview</span>
+          </div>
+          <div class="bg-muted p-2 rounded-lg">
+            <p class="font-semibold">Data Science Intern</p>
+            <span class="badge bg-secondary">Applied</span>
+          </div>
+          <div class="bg-muted p-2 rounded-lg">
+            <p class="font-semibold">Software Engineer</p>
+            <span class="badge bg-destructive">Rejected</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right -->
+      <div class="space-y-8">
+        <!-- Quick Actions -->
+        <div class="bg-gradient-card">
+          <h3>Quick Actions</h3>
+          <button class="btn btn-outline w-full" onclick="showMessage('Resume Builder')">Resume Builder</button>
+          <button class="btn btn-outline w-full" onclick="showMessage('Download Resume')">Download Resume</button>
+          <button class="btn btn-outline w-full" onclick="showMessage('Resume Score Check')">Resume Score Check</button>
+          <button class="btn btn-outline w-full" onclick="showMessage('Find Mentors')">Find Mentors</button>
+        </div>
+
+        <!-- Events -->
+        <div class="bg-gradient-card">
+          <h3>Upcoming Events</h3>
+          <div class="bg-muted p-2 rounded-lg">Mock Interview Tomorrow</div>
+          <div class="bg-muted p-2 rounded-lg">Tech Career Fair Friday</div>
+        </div>
+
+        <!-- Notifications -->
+        <div class="bg-gradient-card">
+          <h3>Notifications</h3>
+          <div class="bg-muted p-2 rounded-lg">New job match!</div>
+          <div class="bg-muted p-2 rounded-lg">Mentor replied</div>
+          <div class="bg-muted p-2 rounded-lg">Interview scheduled</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Redirect if not logged in
+    document.addEventListener("DOMContentLoaded", () => {
+      const isLoggedIn = localStorage.getItem("isLoggedIn") === "true";
+      if (!isLoggedIn) {
+        window.location.href = "signin.html";
+      } else {
+        const name = localStorage.getItem("userName") || "User";
+        document.getElementById("welcome").innerText = "Hello, " + name + " 👋";
+
+        // Show initials in avatar
+        const initials = name.split(' ').map(n => n[0]).join('').toUpperCase();
+        document.getElementById("avatar").innerText = initials;
+      }
+    });
+
+    function showMessage(feature) {
+      alert(feature + " - Coming Soon 🚀");
+    }
+
+    function logout() {
+      localStorage.removeItem("isLoggedIn");
+      localStorage.removeItem("userName");
+      alert("You have been logged out!");
+      window.location.href = "signin.html";
+    }
+
+    function goHome() {
+      window.location.href = "index.html";
+    }
+  </script>
+
+</body>
+
+</html>

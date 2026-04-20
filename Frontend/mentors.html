@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mentor Listings</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .user-greeting { font-weight: 600; color: #4f46e5; margin-left: 1rem; }
+    .logout-btn { margin-left: 10px; padding: 6px 12px; border: none; background: #ef4444; color: white; border-radius: 6px; cursor: pointer; }
+  </style>
+</head>
+<body>
+<nav>
+  <div class="container1">
+    <a href="/" class="logo">
+      <div class="logo-icon">C</div>
+      <span class="logo-text">CareerConnect</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="jobs.html">Find Jobs</a>
+      <a href="mentors.html" class="active">Find Mentors</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="help.html">Help Center</a>
+    </div>
+    <div class="auth-buttons" id="authArea">
+      <a href="signin.html" class="btn btn-outline">Sign In</a>
+      <a href="jobs.html" class="btn btn-primary">Get Started</a>
+    </div>
+    <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+  </div>
+  <div id="mobileMenu" class="mobile-menu">
+    <a href="index.html">Home</a>
+    <a href="jobs.html">Find Jobs</a>
+    <a href="mentors.html" class="active">Find Mentors</a>
+    <a href="dashboard.html">Dashboard</a>
+    <div class="auth-buttons" id="mobileAuthArea" style="flex-direction: column; gap: 0.5rem;">
+      <a href="signin.html" class="btn btn-outline">Sign In</a>
+      <a href="jobs.html" class="btn btn-primary">Get Started</a>
+    </div>
+  </div>
+</nav>
+
+<script>
+  function toggleMenu() { document.getElementById("mobileMenu").classList.toggle("show"); }
+
+  // Navbar login display
+  function updateNavbarAuth() {
+    const username = localStorage.getItem("userName");
+    const loggedIn = localStorage.getItem("isLoggedIn") === "true";
+    const authArea = document.getElementById("authArea");
+    const mobileAuthArea = document.getElementById("mobileAuthArea");
+
+    if (loggedIn && username) {
+      authArea.innerHTML = `<span class="user-greeting">Hi, ${username.split("@")[0]} 👋</span>
+                            <button class="logout-btn" onclick="logout()">Logout</button>`;
+      mobileAuthArea.innerHTML = `<span class="user-greeting">Hi, ${username.split("@")[0]} 👋</span>
+                                  <button class="logout-btn" onclick="logout()">Logout</button>`;
+    }
+  }
+
+  function logout() { localStorage.clear(); window.location.href = "signin.html"; }
+  updateNavbarAuth();
+</script>
+
+<div class="container py-8">
+  <div class="text-center mb-12">
+    <h1>Find Your Perfect Mentor</h1>
+    <p>Connect with industry experts who can guide your career journey and help you achieve your goals</p>
+  </div>
+
+  <div class="mb-8" style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+    <div class="search-container">
+      <input type="text" placeholder="Search by name, title, company, or expertise..." class="input-search" />
+    </div>
+    <button class="btn btn-outline filter-btn" data-filter="All">All Mentors</button>
+    <button class="btn btn-outline filter-btn" data-filter="Tech">Tech</button>
+    <button class="btn btn-outline filter-btn" data-filter="Design">Design</button>
+    <button class="btn btn-outline filter-btn" data-filter="Marketing">Marketing</button>
+  </div>
+
+  <div class="flex justify-between mb-6" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
+    <h2>0 Mentors Available</h2>
+    <button id="toggleFilters" class="btn btn-outline">More Filters</button>
+  </div>
+
+  <div class="grid"></div>
+
+  <div class="text-center mt-12">
+    <button class="btn btn-outline" id="loadMore" style="padding:12px 32px;">Load More Mentors</button>
+  </div>
+</div>
+
+<!-- Message Modal -->
+<div id="messageModal" class="modal">
+  <div class="modal-content">
+    <h3>Send Message</h3>
+    <form id="messageForm">
+      <div class="form-group">
+        <label>Your Message</label>
+        <textarea required></textarea>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn btn-outline" onclick="closeModal('messageModal')">Cancel</button>
+        <button type="submit" class="btn btn-primary">Send</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Book Session Modal -->
+<div id="bookModal" class="modal">
+  <div class="modal-content">
+    <h3>Book Session</h3>
+    <form id="bookForm">
+      <div class="form-group">
+        <label>Date</label>
+        <input type="date" required />
+      </div>
+      <div class="form-group">
+        <label>Time</label>
+        <input type="time" required />
+      </div>
+      <div class="form-group">
+        <label>Notes</label>
+        <textarea></textarea>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn btn-outline" onclick="closeModal('bookModal')">Cancel</button>
+        <button type="submit" class="btn btn-primary">Confirm</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+const mentors = [
+  {name:"Sarah Chen", title:"Senior Software Engineer", company:"Google", location:"San Francisco, USA", experience:"8 years", expertise:["Software Engineering","Career Growth","Interview Prep"], rating:"4.9", sessions:"127 sessions", price:"$50/session", category:"Tech", available:true},
+  {name:"David Miller", title:"UX Designer", company:"Adobe", location:"New York, USA", experience:"6 years", expertise:["UI/UX","Design Systems","Prototyping"], rating:"4.8", sessions:"89 sessions", price:"$40/session", category:"Design", available:true},
+  {name:"Priya Sharma", title:"Marketing Strategist", company:"Unilever", location:"Mumbai, India", experience:"10 years", expertise:["Digital Marketing","SEO","Content Strategy"], rating:"5.0", sessions:"150 sessions", price:"₹2000/session", category:"Marketing", available:false}
+];
+
+let visibleCount = 6, currentFilter="All";
+
+// Render mentors
+function renderMentors(filter="All", search="") {
+  const grid = document.querySelector(".grid");
+  grid.innerHTML = "";
+  const filtered = mentors.filter(m =>
+    (filter==="All"||m.category===filter) &&
+    (m.name.toLowerCase().includes(search)||m.company.toLowerCase().includes(search)||m.title.toLowerCase().includes(search)||m.expertise.some(e=>e.toLowerCase().includes(search)))
+  );
+  document.querySelector("h2").textContent = `${filtered.length} Mentors Available`;
+  filtered.slice(0,visibleCount).forEach(m=>{
+    grid.innerHTML+=`
+      <div class="card">
+        <div class="card-header">
+          <div class="avatar">${m.name.split(" ").map(w=>w[0]).join("")}</div>
+          <div class="mentor-info">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <div><h3>${m.name}</h3><p>${m.title}</p><p style="font-size:0.75rem;color:#4f46e5;">${m.company}</p></div>
+              <span class="badge ${m.available?"available":"unavailable"}">${m.available?"Available":"Unavailable"}</span>
+            </div>
+            <div class="mentor-details"><div>${m.location}</div><div>${m.experience}</div></div>
+          </div>
+        </div>
+        <p style="color:#666;margin-bottom:12px;">Expertise: ${m.expertise.join(", ")}</p>
+        <div class="mentor-footer">
+          <div class="info"><div>⭐ ${m.rating}</div><div>${m.sessions}</div><div>${m.price}</div></div>
+          <div class="actions">
+            <button class="btn btn-outline" onclick="handleAction('message')">Message</button>
+            <button class="btn btn-primary" onclick="handleAction('book')">Book Session</button>
+          </div>
+        </div>
+      </div>`;
+  });
+  document.getElementById("loadMore").style.display = visibleCount<filtered.length?"inline-block":"none";
+}
+
+// Handle actions
+function handleAction(action){
+  if(localStorage.getItem("isLoggedIn")!=="true"){
+    localStorage.setItem("redirectAfterLogin","mentors.html");
+    window.location.href="signin.html";
+    return;
+  }
+  if(action==="message") openModal("messageModal");
+  if(action==="book") openModal("bookModal");
+}
+
+// Search & Filter
+document.querySelector(".input-search").addEventListener("input", e=>{visibleCount=6; renderMentors(currentFilter,e.target.value.toLowerCase());});
+document.querySelectorAll(".filter-btn").forEach(btn=>{btn.addEventListener("click",()=>{currentFilter=btn.dataset.filter; visibleCount=6; renderMentors(currentFilter,document.querySelector(".input-search").value.toLowerCase());});});
+document.getElementById("loadMore").addEventListener("click",()=>{visibleCount+=6; renderMentors(currentFilter,document.querySelector(".input-search").value.toLowerCase());});
+
+// Modals
+function openModal(id){document.getElementById(id).style.display="flex";}
+function closeModal(id){document.getElementById(id).style.display="none";}
+
+// Form submit
+document.getElementById("messageForm").addEventListener("submit", e=>{e.preventDefault(); alert("✅ Message sent!"); closeModal("messageModal");});
+document.getElementById("bookForm").addEventListener("submit", e=>{e.preventDefault(); alert("📅 Session booked!"); closeModal("bookModal");});
+
+document.getElementById("toggleFilters").addEventListener("click", ()=>{alert("ℹ More mentor filters coming soon");});
+
+// Init
+renderMentors();
+</script>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In - CareerConnect</title>
+  <link rel="stylesheet" href="signin.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #6366f1, #9333ea);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .auth-container {
+      width: 100%;
+      max-width: 420px;
+      padding: 20px;
+    }
+
+    .auth-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      text-align: center;
+      animation: fadeIn 0.6s ease;
+    }
+
+    .auth-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #111827;
+    }
+
+    .auth-subtitle {
+      font-size: 0.95rem;
+      color: #6b7280;
+      margin-bottom: 24px;
+    }
+
+    .auth-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .form-group {
+      text-align: left;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      margin-bottom: 6px;
+      color: #374151;
+      font-weight: 600;
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      transition: border 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input:focus,
+    select:focus {
+      outline: none;
+      border-color: #6366f1;
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.3);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #6366f1, #9333ea);
+      color: white;
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px rgba(99, 102, 241, 0.4);
+    }
+
+    .auth-footer {
+      margin-top: 20px;
+      font-size: 0.9rem;
+      color: #6b7280;
+    }
+
+    .link {
+      color: #6366f1;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .link:hover {
+      text-decoration: underline;
+    }
+
+    .forgot-link {
+      text-align: right;
+      margin-top: -8px;
+      margin-bottom: 12px;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="auth-container">
+    <div class="auth-card">
+      <h2 class="auth-title">Welcome Back</h2>
+      <p class="auth-subtitle">Sign in to continue your journey 🚀</p>
+
+      <form id="signinForm" class="auth-form">
+        <div class="form-group">
+          <label for="role">Who do you want to sign in as?</label>
+          <select id="role" required>
+            <!-- <option value="">-- Select Role --</option> -->
+            <option value="student">Student</option>
+            <!-- <option value="mentor">Mentor</option>
+            <option value="recruiter">Recruiter</option>
+            <option value="admin">Admin</option> -->
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="Enter your email" required>
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="Enter your password" required>
+        </div>
+
+        <!-- ✅ Forgot Password Link -->
+        <div class="forgot-link">
+          <a href="forgot-password.html" class="link">Forgot Password?</a>
+        </div>
+
+        <button type="submit" class="btn-primary">Sign In</button>
+      </form>
+
+      <p class="auth-footer">Don’t have an account?
+        <a href="signup.html" class="link">Sign Up</a>
+      </p>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("signinForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const role = document.getElementById("role").value;
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+
+      // Hardcoded demo credentials
+      const creds = {
+        student: { email: "student@example.com", pass: "123456" },
+        admin: { email: "admin@example.com", pass: "admin123" },
+        mentor: { email: "mentor@example.com", pass: "mentor123" },
+        recruiter: { email: "recruiter@example.com", pass: "recruit123" }
+      };
+
+      if (creds[role] && email === creds[role].email && password === creds[role].pass) {
+        alert(`✅ ${role.charAt(0).toUpperCase() + role.slice(1)} Login Successful!`);
+        localStorage.setItem("isLoggedIn", "true");
+        localStorage.setItem("userName", email);
+        localStorage.setItem("role", role);
+
+        // Redirect to landing page (jobs.html)
+        window.location.href = "jobs.html";
+      } else {
+        alert("❌ Invalid credentials or role. Try again!");
+      }
+    });
+  </script>
+</body>
+</html>

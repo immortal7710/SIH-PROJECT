@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job Listings</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <nav>
+    <div class="container1">
+      <!-- Logo -->
+      <a href="/" class="logo">
+        <div class="logo-icon">C</div>
+        <span class="logo-text">CareerConnect</span>
+      </a>
+
+      <!-- Desktop Menu -->
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="jobs.html" class="active">Find Jobs</a>
+        <a href="mentors.html">Find Mentors</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="help.html">Help Center</a>
+      </div>
+
+      <!-- Auth Buttons -->
+      <div class="auth-buttons">
+        <!-- Will be dynamically populated -->
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="mobile-menu">
+      <a href="index.html">Home</a>
+      <a href="jobs.html" class="active">Find Jobs</a>
+      <a href="mentors.html">Find Mentors</a>
+      <a href="dashboard.html">Dashboard</a>
+      <div class="auth-buttons" style="flex-direction: column; gap: 0.5rem;">
+        <!-- Will be dynamically populated -->
+      </div>
+    </div>
+  </nav>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById("mobileMenu").classList.toggle("show");
+    }
+
+    // ===== LOGIN LOGIC =====
+    function isLoggedIn() {
+      return localStorage.getItem("isLoggedIn") === "true";
+    }
+
+    function getUserName() {
+      return localStorage.getItem("userName") || "";
+    }
+
+    function updateAuthButtons() {
+      const authDivs = document.querySelectorAll(".auth-buttons");
+      if (isLoggedIn()) {
+        authDivs.forEach(div => {
+          div.innerHTML = `
+            <span style="margin-right:15px;">Hi, ${getUserName()} 👋</span>
+            <button class="btn btn-outline" id="logoutBtn">Logout</button>
+          `;
+        });
+
+        document.querySelectorAll("#logoutBtn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            localStorage.removeItem("isLoggedIn");
+            localStorage.removeItem("userName");
+            window.location.reload();
+          });
+        });
+      } else {
+        authDivs.forEach(div => {
+          div.innerHTML = `
+            <a href="signin.html" class="btn btn-outline">Sign In</a>
+            <a href="signup.html" class="btn btn-primary" id="getStartedBtn">Get Started</a>
+          `;
+        });
+
+        const gsBtn = document.getElementById("getStartedBtn");
+        if (gsBtn) {
+          gsBtn.addEventListener("click", () => {
+            window.location.href = "signup.html";
+          });
+        }
+      }
+    }
+
+    // ===== HERO BUTTON LOGIC =====
+    function updateHeroButtons() {
+      const heroBtns = document.querySelectorAll(".hero-buttons a");
+      heroBtns.forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          e.preventDefault();
+          if (isLoggedIn()) {
+            window.location.href = "dashboard.html";
+          } else {
+            window.location.href = "signup.html";
+          }
+        });
+      });
+    }
+
+    // Initialize
+    updateAuthButtons();
+    updateHeroButtons();
+  </script>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero">
+    <div class="hero-bg">
+      <img src="hero-image.jpg" alt="Students and professionals connecting" />
+      <div class="overlay"></div>
+    </div>
+
+    <div class="float-icon float1">🎓</div>
+    <div class="float-icon float2">🏢</div>
+    <div class="float-icon float3">👥</div>
+
+    <div class="hero-container">
+      <div class="hero-text">
+        <span class="highlight">
+          <h1>Welcome to CareerConnect</h1>
+        </span>
+
+        <h1>
+          Connecting Students to
+          <span class="highlight">Jobs, Internships & Mentors</span>
+        </h1>
+        <p>
+          Bridge the gap between education and career success. Find opportunities, connect with mentors, and build your
+          professional future.
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="hero-buttons">
+          <a href="signup.html" class="btn primary">🎓 Sign Up as Student ➡️</a>
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSei0hThh8StZd5OJVROV_WhXjAF_7KC9UVkGyAm6l4x2-VtDA/viewform?usp=header" class="btn outline">🏢 Sign Up as Recruiter</a>
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLScLlPD2B2zxqeSkABL1MpOIhqf7Ud7U-euqamUa3_KzktI3BA/viewform?usp=header" class="btn outline">👥 Sign Up as Mentor</a>
+        </div>
+
+
+        <!-- Stats -->
+        <div class="stats">
+          <div class="stat-card">
+            <div class="stat-number">10K+</div>
+            <div class="stat-label">Active Students</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">500+</div>
+            <div class="stat-label">Partner Companies</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">95%</div>
+            <div class="stat-label">Placement Rate</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== BENEFITS SECTION ===== -->
+  <section class="benefits">
+    <div class="container">
+      <div class="section-header">
+        <h2>Why Choose CareerConnect?</h2>
+        <p>Discover the benefits that make our platform the top choice for students, recruiters, and mentors</p>
+      </div>
+
+      <!-- For Students -->
+      <div class="benefit-group">
+        <h3 class="student">For Students</h3>
+        <p class="subtitle">Launch your career with confidence</p>
+        <div class="grid">
+          <div class="card">
+            <div class="icon">🎯</div>
+            <span class="badge">Smart AI</span>
+            <h4>AI-Powered Job Matching</h4>
+            <p>Get personalized job and internship recommendations based on your skills, interests, and career goals.
+            </p>
+          </div>
+          <div class="card">
+            <div class="icon">📖</div>
+            <span class="badge">Free Tool</span>
+            <h4>Resume Builder & Scorer</h4>
+            <p>Create professional resumes with our builder and get AI-powered feedback to improve your score.</p>
+          </div>
+          <div class="card">
+            <div class="icon">💬</div>
+            <span class="badge">1-on-1</span>
+            <h4>Direct Mentor Access</h4>
+            <p>Connect with industry professionals for guidance, career advice, and networking opportunities.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- For Recruiters -->
+      <div class="benefit-group">
+        <h3 class="recruiter">For Recruiters</h3>
+        <p class="subtitle">Find top talent efficiently</p>
+        <div class="grid">
+          <div class="card">
+            <div class="icon">🔍</div>
+            <span class="badge">Advanced</span>
+            <h4>Smart Candidate Search</h4>
+            <p>Find the perfect candidates using advanced filters for skills, education, and location.</p>
+          </div>
+          <div class="card">
+            <div class="icon">📈</div>
+            <span class="badge">Data-driven</span>
+            <h4>Analytics Dashboard</h4>
+            <p>Track application metrics, candidate engagement, and optimize your hiring process.</p>
+          </div>
+          <div class="card">
+            <div class="icon">🛡️</div>
+            <span class="badge">Trusted</span>
+            <h4>Verified Profiles</h4>
+            <p>Access pre-screened student profiles with verified academic credentials and skills.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- For Mentors -->
+      <div class="benefit-group">
+        <h3 class="mentor">For Mentors</h3>
+        <p class="subtitle">Make a lasting impact</p>
+        <div class="grid">
+          <div class="card">
+            <div class="icon">👥</div>
+            <span class="badge">Impact</span>
+            <h4>Give Back to Community</h4>
+            <p>Help shape the next generation of professionals while building your personal brand.</p>
+          </div>
+          <div class="card">
+            <div class="icon">🏆</div>
+            <span class="badge">Rewards</span>
+            <h4>Recognition Program</h4>
+            <p>Earn badges and recognition for your mentoring contributions and expertise.</p>
+          </div>
+          <div class="card">
+            <div class="icon">⚡</div>
+            <span class="badge">Flexible</span>
+            <h4>Flexible Scheduling</h4>
+            <p>Set your availability and connect with mentees on your own schedule.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIALS SECTION ===== -->
+  <section class="testimonials-section">
+    <div class="container">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl mb-4">Success Stories</h2>
+        <p>Hear from students, recruiters, and mentors who have found success through our platform</p>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <div class="stars">
+            <span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span
+              class="star">&#9733;</span><span class="star">&#9733;</span>
+          </div>
+          <p class="testimonial-content">"CareerConnect helped me land my dream job at Google! The AI recommendations
+            were spot-on, and my mentor guided me through the entire interview process."</p>
+          <div class="profile">
+            <div class="profile-info">
+              <div class="avatar">SC</div>
+              <div class="profile-text">
+                <div class="name">Sarah Chen</div>
+                <div class="role">Software Engineer at Google</div>
+                <div class="company">Google</div>
+              </div>
+            </div>
+            <div class="badge student1">Student Success</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="stars">
+            <span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span
+              class="star">&#9733;</span><span class="star">&#9733;</span>
+          </div>
+          <p class="testimonial-content">"We've hired 50+ talented interns through CareerConnect. The quality of
+            candidates and the streamlined process has transformed our recruitment strategy."</p>
+          <div class="profile">
+            <div class="profile-info">
+              <div class="avatar">MR</div>
+              <div class="profile-text">
+                <div class="name">Michael Rodriguez</div>
+                <div class="role">HR Director at Microsoft</div>
+                <div class="company">Microsoft</div>
+              </div>
+            </div>
+            <div class="badge recruiter1">Recruiter</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="stars">
+            <span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span
+              class="star">&#9733;</span><span class="star">&#9733;</span>
+          </div>
+          <p class="testimonial-content">"Mentoring through CareerConnect has been incredibly rewarding. I've helped
+            dozens of students break into data science, and the platform makes it so easy to connect."</p>
+          <div class="profile">
+            <div class="profile-info">
+              <div class="avatar">PP</div>
+              <div class="profile-text">
+                <div class="name">Dr. Priya Patel</div>
+                <div class="role">Senior Data Scientist</div>
+                <div class="company">Meta</div>
+              </div>
+            </div>
+            <div class="badge mentor1">Mentor</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta text-center mt-16">
+        <h3>Ready to Write Your Success Story?</h3>
+        <p>Join thousands of students, recruiters, and mentors who are already building their careers and making
+          connections on CareerConnect.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-column">
+        <div class="footer-brand">
+          <div class="brand-icon">💼</div>
+          <span class="brand-name">CareerConnect</span>
+        </div>
+        <p class="footer-text">Bridging the gap between education and career success. Connecting students with
+          opportunities, mentors, and their future.</p>
+        <div class="footer-socials">
+          <a href="#" class="social-btn">📘</a>
+          <a href="#" class="social-btn">🐦</a>
+          <a href="#" class="social-btn">🔗</a>
+          <a href="#" class="social-btn">📸</a>
+        </div>
+      </div>
+
+      <div class="footer-column">
+        <h3 class="footer-title">Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="jobs.html">Browse Jobs</a></li>
+          <li><a href="/internships">Find Internships</a></li>
+          <li><a href="/mentors">Find Mentors</a></li>
+          <li><a href="/resources">Career Resources</a></li>
+          <li><a href="/resume-builder">Resume Builder</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h3 class="footer-title">For Users</h3>
+        <ul class="footer-links">
+          <li><a href="/student-signup">Student Sign Up</a></li>
+          <li><a href="/recruiter-signup">Recruiter Sign Up</a></li>
+          <li><a href="/mentor-signup">Mentor Sign Up</a></li>
+          <li><a href="/pricing">Pricing</a></li>
+          <li><a href="/help">Help Center</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h3 class="footer-title">Stay Connected</h3>
+        <div class="footer-contact">
+          <p>📧 contact@careerconnect.com</p>
+          <p>📞 +1 (555) 123-4567</p>
+          <p>📍 New York, NY</p>
+        </div>
+        <div class="newsletter">
+          <p>Subscribe to our newsletter</p>
+          <div class="newsletter-form">
+            <input type="email" placeholder="Your email" />
+            <button>➡️</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2024 CareerConnect. All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms of Service</a>
+        <a href="/cookies">Cookie Policy</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+
+</html>

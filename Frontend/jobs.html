@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job Listings</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ===== NAVBAR ===== -->
+  <nav>
+    <div class="container1">
+      <a href="/" class="logo">
+        <div class="logo-icon">C</div>
+        <span class="logo-text">CareerConnect</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="jobs.html" class="active">Find Jobs</a>
+        <a href="mentors.html">Find Mentors</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="help.html">Help Center</a>
+      </div>
+      <div class="auth-buttons">
+        <a href="signin.html" class="btn btn-outline">Sign In</a>
+        <a href="jobs.html" class="btn btn-primary">Get Started</a>
+      </div>
+      <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+    </div>
+    <div id="mobileMenu" class="mobile-menu">
+      <a href="index.html">Home</a>
+      <a href="jobs.html" class="active">Find Jobs</a>
+      <a href="mentors.html">Find Mentors</a>
+      <a href="dashboard.html">Dashboard</a>
+      <div class="auth-buttons" style="flex-direction: column; gap: 0.5rem;">
+        <a href="signin.html" class="btn btn-outline">Sign In</a>
+        <a href="jobs.html" class="btn btn-primary">Get Started</a>
+      </div>
+    </div>
+  </nav>
+
+  <script>
+    function toggleMenu() { document.getElementById("mobileMenu").classList.toggle("show"); }
+  </script>
+
+  <!-- ===== CONTENT ===== -->
+  <div class="container py-8">
+    <div class="text-center mb-12">
+      <h1>Find Your Perfect Opportunity</h1>
+      <p>Discover internships and jobs from top companies around the world</p>
+    </div>
+
+    <!-- Search + Filters -->
+    <div class="mb-8">
+      <div style="display:flex; flex-wrap: wrap; gap:8px; align-items:center;">
+        <div class="search-container">
+          <input type="text" placeholder="Search by job title, company, or skills..." class="input-search" />
+        </div>
+        <button class="btn btn-outline filter-btn" data-filter="All">All Jobs</button>
+        <button class="btn btn-outline filter-btn" data-filter="Internship">Internships</button>
+        <button class="btn btn-outline filter-btn" data-filter="Full-time">Full-time</button>
+        <button class="btn btn-outline filter-btn" data-filter="Remote">Remote</button>
+        <button class="btn btn-outline filter-btn" data-filter="USA">USA</button>
+        <button class="btn btn-outline filter-btn" data-filter="India">India</button>
+      </div>
+    </div>
+
+    <!-- Jobs Found + More Filters -->
+    <div class="flex justify-between mb-6" style="display:flex; justify-content:space-between; align-items:center;">
+      <h2>0 Opportunities Found</h2>
+      <button class="btn btn-outline" id="toggleFilters">More Filters</button>
+    </div>
+
+    <!-- Job Cards -->
+    <div class="grid"></div>
+
+    <!-- Load More -->
+    <div class="text-center mt-12">
+      <button class="btn btn-outline" id="loadMoreBtn" style="padding:12px 32px;">Load More Opportunities</button>
+    </div>
+  </div>
+
+  <!-- ===== Application Modal ===== -->
+  <div class="modal" id="applyModal">
+    <div class="modal-content">
+      <h2>Apply for this Job</h2>
+      <form id="applyForm">
+        <div class="form-group"><label>Full Name</label><input type="text" required></div>
+        <div class="form-group"><label>Email</label><input type="email" required></div>
+        <div class="form-group"><label>Phone</label><input type="tel" required></div>
+        <div class="form-group"><label>LinkedIn</label><input type="url"></div>
+        <div class="form-group"><label>Resume</label><input type="file" accept=".pdf,.doc,.docx" required></div>
+        <div class="form-group"><label>Cover Letter</label><textarea required></textarea></div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-outline" id="closeModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Submit Application</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== Learn More Modal ===== -->
+  <div class="modal" id="learnMoreModal">
+    <div class="modal-content">
+      <h2 id="jobTitleDetail"></h2>
+      <p id="jobDescriptionDetail"></p>
+      <div id="jobSkillsDetail" style="margin:10px 0;"></div>
+      <button class="btn btn-outline" id="closeLearnMore">Close</button>
+    </div>
+  </div>
+
+<script>
+  // ===== LOGIN CHECK =====
+  function isLoggedIn() { return localStorage.getItem("isLoggedIn")==="true"; }
+
+  // ===== UPDATE NAVBAR AFTER LOGIN =====
+  function updateNavbar() {
+    const authButtons = document.querySelectorAll(".auth-buttons");
+    const username = localStorage.getItem("userName");
+    if(isLoggedIn() && username){
+      authButtons.forEach(div => {
+        div.innerHTML = `<span style="margin-right:15px;">Hi, ${username} 👋</span>
+                         <button class="btn btn-outline" id="logoutBtn">Logout</button>`;
+      });
+      document.querySelectorAll("#logoutBtn").forEach(btn=>{
+        btn.addEventListener("click",()=>{
+          localStorage.removeItem("isLoggedIn");
+          localStorage.removeItem("userName");
+          window.location.href="index.html";
+        });
+      });
+    }
+  }
+  updateNavbar();
+
+  // ===== JOB DATA =====
+  const jobs = [
+    { title:"Frontend Developer Intern", type:"Internship", company:"TechCorp Inc.", location:"San Francisco, USA", posted:"2 days ago", description:"Join our team to work on cutting-edge web applications.", skills:["React","TypeScript","CSS"], salary:"$2,500/month", duration:"3 months", remote:false },
+    { title:"Backend Engineer", type:"Full-time", company:"InnovateX", location:"New York, USA", posted:"1 week ago", description:"Work on scalable APIs and backend systems.", skills:["Node.js","MongoDB","Docker"], salary:"$90,000/year", duration:"Permanent", remote:false },
+    { title:"UI/UX Designer Intern", type:"Internship", company:"Designify", location:"Remote", posted:"3 days ago", description:"Assist in designing user-friendly interfaces.", skills:["Figma","Adobe XD"], salary:"$1,800/month", duration:"6 months", remote:true },
+    { title:"Data Analyst", type:"Full-time", company:"DataWorks", location:"Bangalore, India", posted:"5 days ago", description:"Analyze data and generate business insights.", skills:["SQL","Python","PowerBI"], salary:"₹12 LPA", duration:"Permanent", remote:false },
+    { title:"Marketing Intern", type:"Internship", company:"Brandify", location:"Mumbai, India", posted:"2 weeks ago", description:"Support social media and marketing campaigns.", skills:["SEO","Social Media","Canva"], salary:"₹15,000/month", duration:"2 months", remote:false },
+    { title:"Cloud Engineer", type:"Full-time", company:"CloudNova", location:"Austin, USA", posted:"4 days ago", description:"Manage cloud infrastructure and deployments.", skills:["AWS","Kubernetes","Terraform"], salary:"$110,000/year", duration:"Permanent", remote:false }
+  ];
+
+  // ===== RENDER JOBS =====
+  let currentFilter="All";
+  let visibleCount=6;
+
+  function renderJobs(filter="All", search="") {
+    const jobGrid=document.querySelector(".grid");
+    jobGrid.innerHTML="";
+
+    const filtered = jobs.filter(job=>{
+      const matchesType = filter==="All" || job.type===filter || (filter==="Remote"&&job.remote) || (filter==="USA"&&job.location.includes("USA")) || (filter==="India"&&job.location.includes("India"));
+      const matchesSearch = job.title.toLowerCase().includes(search) || job.company.toLowerCase().includes(search) || job.skills.some(skill=>skill.toLowerCase().includes(search));
+      return matchesType && matchesSearch;
+    });
+
+    document.querySelector("h2").textContent=`${filtered.length} Opportunities Found`;
+
+    filtered.slice(0,visibleCount).forEach((job,i)=>{
+      jobGrid.innerHTML += `
+        <div class="card">
+          <div class="card-header">
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+              <div class="job-title">${job.title}</div>
+              <span class="badge ${job.type==="Internship"?"private":"public"}">${job.type}</span>
+            </div>
+            <div class="job-details">
+              <div class="job-company">${job.company}</div>
+              <div class="job-location">${job.location}</div>
+              <div class="job-posted">${job.posted}</div>
+            </div>
+            <button class="btn btn-outline save-btn">Save</button>
+          </div>
+          <p>${job.description}</p>
+          <div class="skills">${job.skills.map(skill=>`<span class="skill-badge">${skill}</span>`).join("")}</div>
+          <div class="job-footer">
+            <div>${job.salary}</div>
+            <div>${job.duration}</div>
+            <div>
+              <button class="btn btn-outline learn-btn" data-index="${i}">Learn More</button>
+              <button class="btn btn-primary apply-btn">Apply Now</button>
+            </div>
+          </div>
+        </div>`;
+    });
+
+    document.getElementById("loadMoreBtn").style.display=filtered.length>visibleCount?"inline-block":"none";
+
+    // ===== BUTTON HANDLERS =====
+    document.querySelectorAll(".save-btn").forEach(btn=>{
+      btn.addEventListener("click",()=>{
+        if(!isLoggedIn()){
+          localStorage.setItem("redirectAfterLogin","jobs.html");
+          window.location.href="signin.html";
+        } else { alert("✅ Job saved!"); }
+      });
+    });
+
+    document.querySelectorAll(".apply-btn").forEach(btn=>{
+      btn.addEventListener("click",()=>{
+        if(!isLoggedIn()){
+          localStorage.setItem("redirectAfterLogin","jobs.html");
+          window.location.href="signin.html";
+        } else {
+          document.getElementById("applyModal").style.display="flex";
+        }
+      });
+    });
+
+    document.querySelectorAll(".learn-btn").forEach(btn=>{
+      btn.addEventListener("click",e=>{
+        const idx=e.target.dataset.index;
+        const job=filtered[idx];
+        document.getElementById("jobTitleDetail").textContent=job.title;
+        document.getElementById("jobDescriptionDetail").textContent=job.description;
+        document.getElementById("jobSkillsDetail").innerHTML=job.skills.map(s=>`<span class="skill-badge">${s}</span>`).join(" ");
+        document.getElementById("learnMoreModal").style.display="flex";
+      });
+    });
+  }
+
+  // INIT
+  renderJobs(currentFilter);
+
+  // SEARCH
+  document.querySelector(".input-search").addEventListener("input",e=>{
+    renderJobs(currentFilter,e.target.value.toLowerCase());
+  });
+
+  // FILTERS
+  document.querySelectorAll(".filter-btn").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      currentFilter=btn.dataset.filter;
+      visibleCount=6;
+      renderJobs(currentFilter,document.querySelector(".input-search").value.toLowerCase());
+    });
+  });
+
+  // LOAD MORE
+  document.getElementById("loadMoreBtn").addEventListener("click",()=>{
+    visibleCount+=6;
+    renderJobs(currentFilter,document.querySelector(".input-search").value.toLowerCase());
+  });
+
+  // MODAL CLOSE
+  document.getElementById("closeModal").addEventListener("click",()=>document.getElementById("applyModal").style.display="none");
+  document.getElementById("closeLearnMore").addEventListener("click",()=>document.getElementById("learnMoreModal").style.display="none");
+
+  // FORM SUBMIT
+  document.getElementById("applyForm").addEventListener("submit",e=>{
+    e.preventDefault();
+    alert("✅ Your application has been submitted!");
+    document.getElementById("applyModal").style.display="none";
+  });
+</script>
+</body>
+</html>
